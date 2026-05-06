@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, rgba(0, 80, 160, 0.8), rgba(0, 40, 80, 0.95)), url('רקע.jpg') center/cover no-repeat;
+  color: #f7f7f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.game-shell {
+  width: min(1100px, 100%);
+  background: rgba(12, 28, 52, 0.88);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.top-panel {
+  padding: 24px 32px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  backdrop-filter: blur(10px);
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.45);
+}
+
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.status-card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 14px 18px;
+  border-radius: 16px;
+  min-width: 130px;
+  text-align: center;
+  font-size: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.banner {
+  padding: 12px 32px 18px;
+  color: #d6ecff;
+  font-size: 1.05rem;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.play-area {
+  position: relative;
+  width: 100%;
+  min-height: 610px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.25));
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.hud {
+  padding: 22px 32px 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #4bd3ff, #46a5ff);
+  border: none;
+  color: #042b48;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 16px 26px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 16px 28px rgba(27, 138, 255, 0.2);
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 28px rgba(27, 138, 255, 0.3);
+}
+
+.message {
+  flex: 1;
+  text-align: right;
+  font-size: 0.97rem;
+  color: #d9e9ff;
+}
+
+.balloon {
+  position: absolute;
+  background-image: url('בלון.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  will-change: transform, top;
+  transition: transform 0.15s ease, opacity 0.3s ease;
+}
+
+.balloon.pop {
+  transform: scale(1.35) !important;
+  opacity: 0;
+}
+
+@media (max-width: 720px) {
+  .top-panel, .hud, .banner {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .status-row {
+    justify-content: center;
+  }
+
+  .message {
+    text-align: center;
+  }
+}

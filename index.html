@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>משחק בלונים</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-shell">
+    <div class="top-panel">
+      <div class="title">בלון בום</div>
+      <div class="status-row">
+        <div class="status-card">ניקוד: <span id="score">0</span></div>
+        <div class="status-card">שלב: <span id="level">1</span></div>
+        <div class="status-card">חיים: <span id="lives">3</span></div>
+      </div>
+    </div>
+
+    <div class="banner">לחץ על הבלונים שנופלים מהשמיים כדי לפוצץ אותם לפני שהם נוגעים בקרקע.</div>
+
+    <div class="play-area" id="playArea" aria-label="אזור המשחק"></div>
+
+    <div class="hud">
+      <button id="startButton" class="primary-button">התחל משחק</button>
+      <div class="message" id="message">לחץ על "התחל משחק" כדי להתחיל. בכל שלב מהירות הבלונים עולה.</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
